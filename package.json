@@ -1,0 +1,14 @@
+{
+  "name": "web-explorations-lab",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Creative web engineering, real-time shaders, spatial interactions, and visual storytelling playground.",
+  "scripts": {
+    "dev:neon": "npm --prefix projects/neon-showcase run dev",
+    "build:neon": "npm --prefix projects/neon-showcase run build",
+    "preview:neon": "npm --prefix projects/neon-showcase run preview",
+    "dev:kjw": "npm --prefix projects/kjw-labs run dev",
+    "build:kjw": "npm --prefix projects/kjw-labs run build",
+    "preview:kjw": "npm --prefix projects/kjw-labs run preview"
+  }
+}

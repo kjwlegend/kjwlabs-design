@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GOOGLE NEON // DEPTH DIMENSION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Fullscreen WebGL2 Infinite Raymarched 3D Tunnel + 5,000 Warp Light Streaks -->
+    <canvas id="depth-world-canvas" aria-hidden="true"></canvas>
+
+    <!-- Dynamic Center Warp Reticle -->
+    <div id="warp-reticle" aria-hidden="true"></div>
+
+    <!-- Airlock Ignition Preloader -->
+    <div id="depth-loader" aria-hidden="true">
+      <div class="loader-ring"></div>
+      <div class="loader-title">NEON // Z</div>
+      <div class="loader-sub">INITIALIZING Z-AXIS OPTICAL CORRIDOR</div>
+    </div>
+
+    <!-- Precision Optical Cursor & Shader X-Ray Reticle -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+    <div id="xray-lens-hud">
+      <span id="xray-coords">TUNNEL//SDF · 60FPS</span>
+    </div>
+
+    <!-- Aerospace Cockpit Top HUD -->
+    <header class="top-hud">
+      <div class="hud-brand">
+        <span class="brand-orb"></span>
+        <span class="brand-wordmark"><span>GOOGLE</span>NEON</span>
+        <span class="depth-edition-tag">DEPTH EDITION · Z-AXIS</span>
+      </div>
+
+      <div class="hud-center-telemetry">
+        <span>DEPTH <strong id="hud-depth-m">000.0m</strong> / 1000m</span>
+        <span>WARP <strong id="hud-warp-vel" class="vel-val">0.00 c</strong></span>
+        <span><strong id="hud-fps">60</strong> FPS</span>
+      </div>
+
+      <div class="hud-actions">
+        <a href="./" class="hud-pill" title="Switch back to Classic Vertical Edition">
+          ↕ VERTICAL
+        </a>
+        <button id="btn-xray" class="hud-pill" title="Toggle Live Tunnel Shader X-Ray (Shortcut: Hold X)">
+          ◎ X-RAY
+        </button>
+        <button id="btn-audio" class="hud-pill" title="Toggle Procedural Warp Audio Synth">
+          ♪ SYNTH OFF
+        </button>
+        <button id="btn-cmd" class="hud-pill primary-pill" title="Open Spatial Command Deck">
+          ⌘K DECK
+        </button>
+      </div>
+    </header>
+
+    <!-- Right Aerospace Depth Altimeter & Auto-Pilot Waypoints -->
+    <aside class="depth-rail" aria-label="Spatial Depth Waypoints">
+      <div class="rail-track-wrap">
+        <button class="waypoint-btn active" data-waypoint="0">
+          <span>000m · HORIZON</span><span class="wp-dot"></span>
+        </button>
+        <button class="waypoint-btn" data-waypoint="200">
+          <span>200m · OPTICS</span><span class="wp-dot"></span>
+        </button>
+        <button class="waypoint-btn" data-waypoint="400">
+          <span>400m · PHOTONS</span><span class="wp-dot"></span>
+        </button>
+        <button class="waypoint-btn" data-waypoint="600">
+          <span>600m · 4D CORE</span><span class="wp-dot"></span>
+        </button>
+        <button class="waypoint-btn" data-waypoint="800">
+          <span>800m · RESONANCE</span><span class="wp-dot"></span>
+        </button>
+        <button class="waypoint-btn" data-waypoint="1000">
+          <span>1000m · SINGULARITY</span><span class="wp-dot"></span>
+        </button>
+        <div class="rail-progress-bar">
+          <div id="rail-progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Flight Controls Rail -->
+    <div class="flight-footer">
+      <span><kbd>SCROLL</kbd> FLY INWARD / OUTWARD</span>
+      <span><kbd>HOLD SPACE</kbd> HYPERDRIVE BOOST</span>
+      <span><kbd>X</kbd> TUNNEL X-RAY</span>
+      <span><kbd>1–6</kbd> AUTOPILOT JUMP</span>
+    </div>
+
+    <!-- ================================================================
+         TRUE 3D CSS PERSPECTIVE Z-AXIS SPATIAL STAGE (6 CHAMBERS)
+         ================================================================ -->
+    <div class="spatial-viewport">
+      <div id="spatial-camera-rig" class="spatial-camera-rig">
+
+        <!-- CHAMBER 0 — Z: 000m · EVENT HORIZON -->
+        <section class="depth-chamber is-active" data-z="0">
+          <div class="chamber-portal-ring"></div>
+          <div class="horizon-core">
+            <div class="eyebrow-pill">
+              <span>Z // 000.0m · GOOGLE FLAGSHIP SPATIAL EXPERIENCE</span>
+            </div>
+            <h1 class="monument-title">NEON</h1>
+            <p class="monument-serif">
+              Don’t scroll down. <em>Fly into</em> the light.
+            </p>
+            <p class="monument-copy">
+              A zero-scroll Z-axis optical corridor powered by real-time WebGL2 raymarching,
+              5,000 perspective-stretched hyperspace streaks, and six interactive chambers suspended
+              across 1,000 meters of spatial depth.
+            </p>
+            <div class="cta-row">
+              <button id="btn-launch-flight" class="btn-optical">
+                ENTER CORRIDOR (200m) <span>→</span>
+              </button>
+              <button id="btn-hero-synth" class="btn-ghost">
+                <span>◈</span> IGNITE WARP SYNTH
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAMBER 1 — Z: 200m · SPECTRAL OPTICS (TWIN ANGLED WINGS) -->
+        <section class="depth-chamber" data-z="200">
+          <div class="wing-layout">
+            <div class="spatial-glass-panel wing-left">
+              <div class="panel-kicker">Z // 200.0m · NOBLE GAS DISPERSION</div>
+              <h2 class="panel-title">Zero-Gravity <em>Spectral</em> Intelligence</h2>
+              <p class="panel-copy">
+                Switch the corridor’s real atomic emission spectrum below. Every refractive portal ring,
+                hyperspace light streak, and glass interface smoothly interpolates wavelengths in real time.
+              </p>
+              <div class="spec-row">
+                <button class="spec-btn active" data-spectrum="neon">
+                  <span class="swatch" style="background: #FF3D1F"></span>Ne-10 Vermilion
+                </button>
+                <button class="spec-btn" data-spectrum="argon">
+                  <span class="swatch" style="background: #9D4EDD"></span>Ar-18 Ultraviolet
+                </button>
+                <button class="spec-btn" data-spectrum="xenon">
+                  <span class="swatch" style="background: #00E5FF"></span>Xe-54 Cherenkov
+                </button>
+                <button class="spec-btn" data-spectrum="krypton">
+                  <span class="swatch" style="background: #F59E0B"></span>Kr-36 Solar
+                </button>
+              </div>
+            </div>
+
+            <!-- Open central corridor portal so the vanishing point shines straight through -->
+            <div></div>
+
+            <div class="spatial-glass-panel wing-right">
+              <div class="panel-kicker">REAL-TIME RAYMARCH TELEMETRY</div>
+              <h2 class="panel-title">Architecture of <em>Infinite</em> Depth</h2>
+              <div class="telemetry-grid">
+                <div class="telemetry-box">
+                  <div class="telemetry-val">10M</div>
+                  <div class="telemetry-lbl">CONTEXT HORIZON</div>
+                </div>
+                <div class="telemetry-box">
+                  <div class="telemetry-val">0.08ms</div>
+                  <div class="telemetry-lbl">SYNAPTIC SYNC</div>
+                </div>
+                <div class="telemetry-box">
+                  <div class="telemetry-val">5,000</div>
+                  <div class="telemetry-lbl">WARP STREAKS</div>
+                </div>
+                <div class="telemetry-box">
+                  <div class="telemetry-val">5-ZONE</div>
+                  <div class="telemetry-lbl">MORPHING SDF</div>
+                </div>
+              </div>
+              <button id="btn-wing-xray" class="btn-ghost" style="width: 100%; justify-content: center;">
+                ◎ ACTIVATE LIVE TUNNEL X-RAY LENS
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAMBER 2 — Z: 400m · 32,768-PARTICLE PHOTON CHAMBER -->
+        <section class="depth-chamber" data-z="400">
+          <div class="photon-deck">
+            <div class="deck-top-bar">
+              <span>Z // 400.0m · 32,768 GPU QUANTUM PHOTON CRYSTALLIZER</span>
+              <span>DRAG TO ORBIT · TYPE ANY WORD TO RE-CRYSTALLIZE</span>
+            </div>
+
+            <canvas id="depth-photon-canvas"></canvas>
+
+            <div class="deck-dock">
+              <div class="pill-group">
+                <button class="tab-pill active" data-formation="text">NEON GLYPH</button>
+                <button class="tab-pill" data-formation="orbital">2p⁶ ORBITAL</button>
+                <button class="tab-pill" data-formation="torus">HYPER-TORUS</button>
+                <button class="tab-pill" data-formation="galaxy">10M GALAXY</button>
+              </div>
+
+              <form id="depth-cryst-form" class="cryst-form">
+                <input
+                  id="depth-cryst-input"
+                  class="cryst-input"
+                  type="text"
+                  maxlength="16"
+                  value="NEON"
+                  placeholder="Type to crystallize in 3D..."
+                />
+                <button type="submit" class="cryst-btn">CRYSTALLIZE</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAMBER 3 — Z: 600m · 4D LATENT MANIFOLD & TREE-OF-THOUGHT -->
+        <section class="depth-chamber" data-z="600">
+          <div class="wing-layout wide-panels">
+            <div class="spatial-glass-panel wing-left">
+              <div class="panel-kicker">Z // 600.0m · ℝ⁴ → ℝ³ → ℝ² PROJECTION</div>
+              <h2 class="panel-title">4D Multimodal <em>Tesseract</em></h2>
+              <div class="canvas-box">
+                <canvas id="depth-tesseract-canvas"></canvas>
+              </div>
+              <div class="panel-foot">
+                <span id="depth-tesseract-readout">XW 0.00 · YW 0.00 · 16V / 32E</span>
+                <span>DRAG TO ROTATE W-AXIS</span>
+              </div>
+            </div>
+
+            <div></div>
+
+            <div class="spatial-glass-panel wing-right">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+                <div>
+                  <div class="panel-kicker">PARALLEL VERIFICATION SEARCH</div>
+                  <h2 class="panel-title" style="margin-bottom: 4px;">Tree-of-<em>Thought</em></h2>
+                </div>
+                <div class="pill-group">
+                  <button class="tab-pill" data-reason="flash">FLASH</button>
+                  <button class="tab-pill" data-reason="deep">DEEP</button>
+                  <button class="tab-pill active" data-reason="xhigh">XHIGH</button>
+                </div>
+              </div>
+              <div class="canvas-box">
+                <canvas id="depth-tree-canvas"></canvas>
+              </div>
+              <div class="panel-foot">
+                <span id="depth-tree-stats">NEON XHIGH · 6-PLY SEARCH</span>
+                <span>GOLD = CONSENSUS · CRIMSON = PRUNED</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHAMBER 4 — Z: 800m · ACOUSTIC SINGULARITY FLIGHT DECK -->
+        <section class="depth-chamber" data-z="800">
+          <div class="resonance-deck">
+            <div class="resonance-canvas-wrap">
+              <div class="deck-top-bar">
+                <span id="depth-lab-label">Z // 800.0m · 01 PRISM INTERFEROMETER</span>
+                <span>CLICK OR DRAG TO PLAY LYDIAN HARMONICS</span>
+              </div>
+              <canvas id="depth-cymatics-canvas"></canvas>
+            </div>
+
+            <aside class="spatial-glass-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div class="panel-kicker">LIVE AUDIO-REACTIVE GLSL CORE</div>
+                <div class="mode-grid">
+                  <button class="mode-btn active" data-lab-mode="prism">
+                    PRISM WAVE<span>Diffraction</span>
+                  </button>
+                  <button class="mode-btn" data-lab-mode="ferrofluid">
+                    FERROFLUID<span>3D Spikes</span>
+                  </button>
+                  <button class="mode-btn" data-lab-mode="cymatics">
+                    CYMATICS<span>Chladni Wave</span>
+                  </button>
+                  <button class="mode-btn" data-lab-mode="lensing">
+                    KERR LENS<span>Black Hole</span>
+                  </button>
+                </div>
+
+                <div class="slider-stack">
+                  <label class="slider-row">
+                    <span class="slider-meta"><span>DISPERSION</span><output id="d-out-disp">0.68</output></span>
+                    <input id="d-sl-disp" class="neon-range" type="range" min="0" max="1" step="0.01" value="0.68" />
+                  </label>
+                  <label class="slider-row">
+                    <span class="slider-meta"><span>ENTROPY</span><output id="d-out-ent">0.52</output></span>
+                    <input id="d-sl-ent" class="neon-range" type="range" min="0" max="1" step="0.01" value="0.52" />
+                  </label>
+                  <label class="slider-row">
+                    <span class="slider-meta"><span>VISCOSITY</span><output id="d-out-visc">0.55</output></span>
+                    <input id="d-sl-visc" class="neon-range" type="range" min="0" max="1" step="0.01" value="0.55" />
+                  </label>
+                  <label class="slider-row">
+                    <span class="slider-meta"><span>RESONANCE</span><output id="d-out-res">0.72</output></span>
+                    <input id="d-sl-res" class="neon-range" type="range" min="0" max="1" step="0.01" value="0.72" />
+                  </label>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <button id="depth-lab-audio" class="btn-ghost" style="justify-content: center; padding: 11px;">
+                  ♪ SYNTH
+                </button>
+                <button id="depth-lab-nova" class="btn-optical" style="justify-content: center; padding: 11px;">
+                  ✦ NOVA
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- CHAMBER 5 — Z: 1000m · THE NEON SINGULARITY CORE -->
+        <section class="depth-chamber" data-z="1000">
+          <div class="chamber-portal-ring"></div>
+          <div class="horizon-core">
+            <div class="eyebrow-pill">
+              <span>Z // 1000.0m · CORE SINGULARITY REACHED</span>
+            </div>
+            <h2 class="monument-title">NEON</h2>
+            <p class="monument-serif">
+              Beyond depth. Beyond <em>dimensions</em>.
+            </p>
+            <div class="emission-barcode" title="Neon-10 Visible Emission Spectrum"></div>
+            <div class="cta-row">
+              <button id="btn-warp-return" class="btn-optical">
+                ↺ HYPERJUMP BACK TO 000m
+              </button>
+              <button id="btn-core-nova" class="btn-ghost">
+                ✦ DETONATE SUPERNOVA
+              </button>
+              <a href="./" class="btn-ghost">
+                ↕ CLASSIC VERTICAL EDITION
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ⌘K SPATIAL COMMAND DECK -->
+    <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="NEON Spatial Command Deck">
+      <div class="cmd-panel">
+        <div class="cmd-header">
+          <span>NEON // Z-AXIS SPATIAL COMMAND DECK</span>
+          <span>ESC TO CLOSE</span>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-group-title">AUTOPILOT WARP JUMPS</div>
+          <button class="cmd-item" data-jump="0"><span>000m · Event Horizon</span><small>KEY 1</small></button>
+          <button class="cmd-item" data-jump="200"><span>200m · Spectral Optics & Gas Switcher</span><small>KEY 2</small></button>
+          <button class="cmd-item" data-jump="400"><span>400m · 32,768-Photon 3D Crystallizer</span><small>KEY 3</small></button>
+          <button class="cmd-item" data-jump="600"><span>600m · 4D Tesseract & Tree-of-Thought</span><small>KEY 4</small></button>
+          <button class="cmd-item" data-jump="800"><span>800m · Acoustic Singularity Shader Deck</span><small>KEY 5</small></button>
+          <button class="cmd-item" data-jump="1000"><span>1000m · The NEON Core</span><small>KEY 6</small></button>
+
+          <div class="cmd-group-title">OPTICAL SYSTEMS & TIME DILATION</div>
+          <button class="cmd-item" data-cmd="xray"><span>Toggle Live Tunnel Shader X-Ray</span><small>KEY X</small></button>
+          <button class="cmd-item" data-cmd="audio"><span>Toggle Procedural Warp Audio Synth</span><small>WEB AUDIO</small></button>
+          <button class="cmd-item" data-cmd="supernova"><span>Detonate Corridor Supernova Pulse</span><small>LENSING</small></button>
+          <button class="cmd-item" data-cmd="time-slow"><span>Bullet-Time Dilation (0.25×)</span><small>SLOW-MO</small></button>
+          <button class="cmd-item" data-cmd="time-normal"><span>Nominal Velocity (1.0×)</span><small>REAL-TIME</small></button>
+          <button class="cmd-item" data-cmd="time-fast"><span>Overclock Velocity (2.2×)</span><small>HYPER</small></button>
+
+          <div class="cmd-group-title">NOBLE GAS SPECTRUM</div>
+          <button class="cmd-item" data-cmd="spec-neon"><span>Ne-10 · Neon Vermilion</span><small>640.2nm</small></button>
+          <button class="cmd-item" data-cmd="spec-argon"><span>Ar-18 · Argon Ultraviolet</span><small>451.1nm</small></button>
+          <button class="cmd-item" data-cmd="spec-xenon"><span>Xe-54 · Xenon Cherenkov</span><small>467.1nm</small></button>
+          <button class="cmd-item" data-cmd="spec-krypton"><span>Kr-36 · Krypton Solar</span><small>587.1nm</small></button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/depth/depthMain.ts"></script>
+  </body>
+</html>

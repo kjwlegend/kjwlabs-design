@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GOOGLE NEON — From Spark to Singularity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Dual Handoff Fullscreen WebGL2 Worlds (never overlap at full load!) -->
+    <canvas id="fusion-prism-canvas" aria-hidden="true"></canvas>
+    <canvas id="fusion-tunnel-canvas" aria-hidden="true"></canvas>
+
+    <div id="scroll-progress-line" class="scroll-progress-line"></div>
+
+    <!-- Optical Reticle Cursor + Live Shader X-Ray Aperture -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+    <div id="xray-lens-hud">
+      <span id="xray-coords">SDF//RAY · BLUEPRINT</span>
+    </div>
+
+    <!-- Floating Aerospace Capsule HUD (V1/V2 Signature DNA) -->
+    <header class="top-hud">
+      <a href="#ch-descent" class="hud-brand" data-magnetic="0.16">
+        <span class="brand-orb"></span>
+        <span class="brand-wordmark"><span>GOOGLE</span>NEON</span>
+        <span id="hud-atomic-badge" class="atomic-badge">10 Ne · 640.2nm</span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Story Chapters">
+        <a href="#ch-descent" class="active">00 DESCENT</a>
+        <a href="#ch-monolith">01 MONOLITH</a>
+        <a href="#ch-memory">02 MEMORY</a>
+        <a href="#ch-reason">03 REASON</a>
+        <a href="#ch-singularity">04 SINGULARITY</a>
+      </nav>
+
+      <div class="hud-actions">
+        <button id="btn-xray" class="hud-pill" data-magnetic="0.2" title="Toggle Live Shader X-Ray Blueprint (Hold X)">
+          ◎ X-RAY
+        </button>
+        <button id="btn-audio" class="hud-pill" data-magnetic="0.2" title="Toggle Procedural Web Audio Synth">
+          ♪ SYNTH OFF
+        </button>
+        <button id="btn-cmd" class="hud-pill primary-pill" data-magnetic="0.2" title="Open Optical Command Deck (⌘K)">
+          ⌘K DECK
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         CHAPTER 00 — THE DESCENT (V2 Z-AXIS HYPERSPACE CORRIDOR · 230vh)
+         Scroll down -> fly INWARD through V2's 3D octagonal tunnel & warp streaks
+         -> burst straight out into V1's 5-band optical glass prism world!
+         ====================================================================== -->
+    <section id="ch-descent" class="descent-track" aria-label="Chapter 00: Hyperspace Descent">
+      <div class="descent-sticky">
+        <!-- Z-Chamber 0: Event Horizon -->
+        <div class="descent-chamber is-front" data-zbeat="0">
+          <div class="horizon-card">
+            <div class="eyebrow-chip">
+              <span>CHAPTER 00 · GOOGLE FLAGSHIP INTELLIGENCE · Ne-10</span>
+            </div>
+            <h1 class="descent-title">NEON</h1>
+            <p class="descent-serif">
+              Light, given <em>infinite</em> thought.
+            </p>
+            <p class="descent-copy">
+              Scroll downward to fly inward through the optical corridor — from unformed chaos,
+              through five-band prismatic refraction, into higher-dimensional reasoning and resonance.
+            </p>
+            <div class="cta-row">
+              <a href="#ch-monolith" class="btn-optical" data-magnetic="0.22">
+                ENTER THE MONOLITH <span>↓</span>
+              </a>
+              <button id="hero-synth-btn" class="btn-ghost" data-magnetic="0.22">
+                <span>◈</span> IGNITE PROCEDURAL SYNTH
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Z-Chamber 1: Angled Cockpit Wings (V2 Signature Mid-Flight Gate!) -->
+        <div class="descent-chamber" data-zbeat="1">
+          <div class="wing-gate">
+            <div class="wing-panel wing-left">
+              <div class="wing-kicker">ATOMIC № 10 · 640.2nm EMISSION</div>
+              <h2 class="wing-title">Invisible at Rest. <em>Radiant</em> on Spark.</h2>
+              <p class="wing-copy">
+                In physics, neon remains completely transparent until voltage awakens it — releasing the
+                purest spectral light in nature. Intelligence should behave the same way.
+              </p>
+            </div>
+
+            <div></div>
+
+            <div class="wing-panel wing-right">
+              <div class="wing-kicker">APPROACHING CORRIDOR EXIT · 300m</div>
+              <h2 class="wing-title">Chaos Condensing Into <em>Order</em>.</h2>
+              <p class="wing-copy">
+                Beyond the final octagonal aperture lies the Monolith: raw multimodal plasma refracted
+                in real time through five indices of optical dispersion.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="descent-altimeter" class="descent-altimeter">
+          <span>CORRIDOR DEPTH <strong id="z-meters">000.0m</strong> / 300m</span>
+          <span>WARP <strong id="z-warp">0.00 c</strong></span>
+          <span>SCROLL INWARD ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTERS 01–04 — V1 FLAGSHIP POWERHOUSE (STRICT NARRATIVE PROGRESSION)
+         ====================================================================== -->
+    <main>
+      <!-- ====================================================================
+           CHAPTER 01 — THE MONOLITH (V1 5-Band Prism + Navier-Stokes Fluid + X-Ray)
+           ==================================================================== -->
+      <section id="ch-monolith" class="monolith-section">
+        <div class="container monolith-grid">
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow-line"></span>
+              <span>CHAPTER 01 // REFRACTION · ORDER FROM CHAOS</span>
+            </div>
+
+            <h2 class="monolith-title">
+              Refracted<br /><em>Intelligence.</em>
+            </h2>
+
+            <p class="lead-copy">
+              Every modality begins as raw turbulent fluid — pixels, waves, symbols. NEON channels
+              live Navier-Stokes chaos through a five-wavelength Snell optical prism, distilling noise
+              into razor-sharp perception. Hold <strong>X</strong> to slice open the glass and inspect
+              its underlying mathematical distance field.
+            </p>
+
+            <div class="cta-row" style="justify-content: flex-start;">
+              <button id="monolith-xray-btn" class="btn-optical" data-magnetic="0.22">
+                ◎ INSPECT SDF BLUEPRINT (X)
+              </button>
+              <a href="#ch-memory" class="btn-ghost" data-magnetic="0.22">
+                NEXT: PHOTON MEMORY <span>↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="prism-callouts">
+            <div class="prism-chip">
+              <span class="prism-dot"></span>
+              <span>OPTICAL CORE · <strong>5-BAND SNELL DISPERSION</strong></span>
+            </div>
+            <div class="prism-chip">
+              <span class="prism-dot"></span>
+              <span>CHAOS LAYER · <strong>GPU NAVIER-STOKES SOLVER</strong></span>
+            </div>
+            <div class="prism-chip">
+              <span class="prism-dot"></span>
+              <span>INTERACTION · <strong>HOLD CLICK TO COLLAPSE SINGULARITY</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="container monolith-rail">
+          <div class="rail-hints">
+            <span><kbd>HOLD</kbd> GRAVITY SUPERNOVA</span>
+            <span><kbd>X</kbd> SHADER X-RAY LENS</span>
+            <span><kbd>⌘K</kbd> COMMAND DECK</span>
+          </div>
+
+          <div class="spectrum-switcher" role="group" aria-label="Noble Gas Emission Spectrum">
+            <button class="spec-btn active" data-spectrum="neon">
+              <span class="swatch" style="background: #FF3D1F;"></span>Ne-10
+            </button>
+            <button class="spec-btn" data-spectrum="argon">
+              <span class="swatch" style="background: #9D4EDD;"></span>Ar-18
+            </button>
+            <button class="spec-btn" data-spectrum="xenon">
+              <span class="swatch" style="background: #00E5FF;"></span>Xe-54
+            </button>
+            <button class="spec-btn" data-spectrum="krypton">
+              <span class="swatch" style="background: #FFB800;"></span>Kr-36
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Velocity-Coupled Kinetic Marquee -->
+      <div class="marquee-band" aria-hidden="true">
+        <div id="velocity-marquee-track" class="marquee-track">
+          <span class="marquee-item">00 HYPERSPACE DESCENT <span class="accent-dot"></span> 01 FIVE-BAND MONOLITH <span class="accent-dot"></span> 02 32,768 GPU PHOTONS <span class="accent-dot"></span> 03 4D TOPOLOGY REASONING <span class="accent-dot"></span> 04 KERR SINGULARITY <span class="accent-dot"></span></span>
+          <span class="marquee-item">00 HYPERSPACE DESCENT <span class="accent-dot"></span> 01 FIVE-BAND MONOLITH <span class="accent-dot"></span> 02 32,768 GPU PHOTONS <span class="accent-dot"></span> 03 4D TOPOLOGY REASONING <span class="accent-dot"></span> 04 KERR SINGULARITY <span class="accent-dot"></span></span>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           CHAPTER 02 — PHOTON MEMORY (1000:1 Obsidian 32K GPU Crystallizer)
+           ==================================================================== -->
+      <section id="ch-memory" class="story-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-index">CHAPTER 02 // COMPREHENSION · 10M TOKEN HORIZON</div>
+              <h2 class="section-title">
+                Thoughts <em>Crystallized</em> in Light
+              </h2>
+            </div>
+            <p class="section-desc">
+              Once light is refracted into order, memory stops being a flat scroll of text. Orbit 32,768
+              live GPU photons in three dimensions, switch quantum manifolds, or type any word below to
+              watch thought crystallize instantaneously.
+            </p>
+          </div>
+
+          <div class="glass-stage">
+            <div class="stage-top-bar">
+              <span>WEBGL2 VERTEX MORPH · 32,768 PHOTONS + SYNAPTIC CONSTELLATION</span>
+              <span>DRAG TO ORBIT · HOLD CLICK FOR GRAVITY VORTEX</span>
+            </div>
+
+            <canvas id="fusion-photon-canvas"></canvas>
+
+            <div class="stage-dock">
+              <div class="pill-tabs">
+                <button class="tab-pill active" data-formation="text">NEON GLYPH</button>
+                <button class="tab-pill" data-formation="orbital">2p⁶ ORBITAL</button>
+                <button class="tab-pill" data-formation="torus">HYPER-TORUS</button>
+                <button class="tab-pill" data-formation="galaxy">10M GALAXY</button>
+              </div>
+
+              <form id="fusion-cryst-form" class="cryst-form">
+                <input
+                  id="fusion-cryst-input"
+                  class="cryst-input"
+                  type="text"
+                  maxlength="16"
+                  value="NEON"
+                  placeholder="Type anything to crystallize..."
+                  aria-label="Word to crystallize in 3D photons"
+                />
+                <button type="submit" class="cryst-btn" data-magnetic="0.16">CRYSTALLIZE</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 03 — 4D REASONING (Focused 2-Plate Specular Diptych)
+           ==================================================================== -->
+      <section id="ch-reason" class="story-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-index">CHAPTER 03 // REASON · HIGHER-DIMENSIONAL TOPOLOGY</div>
+              <h2 class="section-title">
+                Reasoning Beyond <em>Three</em> Dimensions
+              </h2>
+            </div>
+            <p class="section-desc">
+              Language is a one-dimensional chain; truth lives in higher dimensions. NEON projects
+              problems into 4D latent topology, expands parallel hypotheses, prunes illusion in crimson,
+              and converges on golden consensus.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Plate 1: Live Tree-of-Thought -->
+            <article class="bento-card span-7">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">PARALLEL VERIFICATION ENGINE</div>
+                  <h3 class="card-title">Live Tree-of-Thought Synthesis</h3>
+                </div>
+                <div class="pill-tabs">
+                  <button class="tab-pill" data-reason="flash">FLASH</button>
+                  <button class="tab-pill" data-reason="deep">DEEP</button>
+                  <button class="tab-pill active" data-reason="xhigh">NEON XHIGH</button>
+                  <button id="btn-resynth" class="tab-pill" title="Regenerate neural tree">↻</button>
+                </div>
+              </div>
+
+              <div class="card-canvas-wrap">
+                <canvas id="fusion-tree-canvas"></canvas>
+              </div>
+
+              <div class="card-foot">
+                <span id="fusion-tree-stats">NEON XHIGH · 6-PLY SEARCH</span>
+                <span>GOLD = CONSENSUS · CRIMSON = PRUNED</span>
+              </div>
+            </article>
+
+            <!-- Plate 2: Interactive 4D Tesseract -->
+            <article class="bento-card span-5">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">ℝ⁴ → ℝ³ → ℝ² PROJECTION</div>
+                  <h3 class="card-title">4D Multimodal Tesseract</h3>
+                </div>
+                <span class="atomic-badge">DRAG W-AXIS</span>
+              </div>
+
+              <div class="card-canvas-wrap">
+                <canvas id="fusion-tesseract-canvas"></canvas>
+              </div>
+
+              <div class="card-foot">
+                <span id="fusion-tesseract-readout">XW 0.00 · YW 0.00 · 16V / 32E</span>
+                <span>6-PLANE ROTATION</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="flagship-proof">
+            <div class="proof-cell">
+              <div class="proof-val">10M</div>
+              <div class="proof-lbl">CONTINUOUS<br />TOKEN HORIZON</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">0.08ms</div>
+              <div class="proof-lbl">FIRST-LIGHT<br />SYNAPTIC SYNC</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">4D</div>
+              <div class="proof-lbl">NON-LINEAR<br />LATENT TOPOLOGY</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 04 — THE SINGULARITY (Kerr Black Hole Resonance Console)
+           ==================================================================== -->
+      <section id="ch-singularity" class="story-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-index">CHAPTER 04 // RESONANCE · ACOUSTIC & OPTICAL CORE</div>
+              <h2 class="section-title">
+                Feel the <em>Singularity</em>
+              </h2>
+            </div>
+            <p class="section-desc">
+              When extreme reason gains rhythm and warmth, intelligence becomes an instrument. Click or
+              drag across the relativistic gravitational lens to play crystalline C-Lydian harmonics and
+              sculpt live standing waves in real time.
+            </p>
+          </div>
+
+          <div class="lab-shell">
+            <div class="lab-viewport">
+              <div class="stage-top-bar">
+                <span id="fusion-lab-label">SHADER // 01 KERR GRAVITATIONAL LENSING</span>
+                <span>CLICK OR DRAG TO PLAY LYDIAN FIELD</span>
+              </div>
+              <canvas id="fusion-cymatics-canvas"></canvas>
+            </div>
+
+            <aside class="lab-console">
+              <div>
+                <div class="console-label">OPTICAL SHADER CORE</div>
+                <div class="mode-grid">
+                  <button class="mode-btn active" data-lab-mode="lensing">
+                    KERR LENS<span>Relativistic Singularity</span>
+                  </button>
+                  <button class="mode-btn" data-lab-mode="cymatics">
+                    CYMATICS<span>Chladni Eigenmodes</span>
+                  </button>
+                  <button class="mode-btn" data-lab-mode="ferrofluid">
+                    FERROFLUID<span>3D Magnetic Spikes</span>
+                  </button>
+                  <button class="mode-btn" data-lab-mode="prism">
+                    PRISM WAVE<span>Optical Diffraction</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="console-label">LIVE GLSL UNIFORM TELEMETRY</div>
+                <label class="slider-row">
+                  <span class="slider-meta"><span>CHROMATIC DISPERSION</span><output id="f-out-disp">0.68</output></span>
+                  <input id="f-sl-disp" class="neon-range" type="range" min="0" max="1" step="0.01" value="0.68" />
+                </label>
+                <label class="slider-row">
+                  <span class="slider-meta"><span>HARMONIC ENTROPY</span><output id="f-out-ent">0.52</output></span>
+                  <input id="f-sl-ent" class="neon-range" type="range" min="0" max="1" step="0.01" value="0.52" />
+                </label>
+                <label class="slider-row">
+                  <span class="slider-meta"><span>TEMPORAL VISCOSITY</span><output id="f-out-visc">0.55</output></span>
+                  <input id="f-sl-visc" class="neon-range" type="range" min="0" max="1" step="0.01" value="0.55" />
+                </label>
+                <label class="slider-row">
+                  <span class="slider-meta"><span>RESONANCE GAIN</span><output id="f-out-res">0.72</output></span>
+                  <input id="f-sl-res" class="neon-range" type="range" min="0" max="1" step="0.01" value="0.72" />
+                </label>
+              </div>
+
+              <div class="console-actions">
+                <button id="lab-audio-toggle" class="btn-ghost" style="justify-content: center; padding: 12px;" data-magnetic="0.14">
+                  ♪ ENABLE SYNTH
+                </button>
+                <button id="lab-supernova-btn" class="btn-optical" style="justify-content: center; padding: 12px;" data-magnetic="0.14">
+                  ✦ SUPERNOVA
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           GRAND HORIZON FINALE
+           ==================================================================== -->
+      <footer class="finale-section">
+        <div class="container">
+          <div class="eyebrow-row" style="justify-content: center;">
+            <span class="eyebrow-line"></span>
+            <span>VISIBLE EMISSION SIGNATURE · 400nm — 700nm</span>
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <div class="finale-monolith">NEON</div>
+
+          <div class="cta-row">
+            <button id="finale-cmd-btn" class="btn-optical" data-magnetic="0.22">
+              OPEN COMMAND DECK (⌘K) <span>↗</span>
+            </button>
+            <button id="finale-supernova-btn" class="btn-ghost" data-magnetic="0.22">
+              ✦ DETONATE SUPERNOVA
+            </button>
+            <a href="#ch-descent" class="btn-ghost" data-magnetic="0.22">
+              ↑ RE-ENTER HYPERSPACE
+            </a>
+          </div>
+
+          <div class="emission-barcode" title="Neon-10 Authentic Visible Spectral Emission Lines"></div>
+
+          <div class="footer-rail">
+            <span>GOOGLE // NEON — FINAL UNIFIED EDITION</span>
+            <span id="footer-spec-info">Ne · 10 · 640.2nm · 585.2nm · 540.0nm</span>
+            <div class="footer-links">
+              <a href="./final.html" style="color: #fff;">FINAL EDITION</a>
+              <a href="./">V1 · VERTICAL</a>
+              <a href="./depth.html">V2 · DEPTH</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ⌘K OPTICAL COMMAND DECK -->
+    <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="NEON Command Deck">
+      <div class="cmd-panel">
+        <div class="cmd-header">
+          <span>GOOGLE NEON // OPTICAL COMMAND DECK</span>
+          <span>ESC TO CLOSE</span>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-group-title">STORY CHAPTERS</div>
+          <button class="cmd-item" data-jump="ch-descent"><span>00 · Hyperspace Z-Axis Descent</span><small>V2 CORRIDOR</small></button>
+          <button class="cmd-item" data-jump="ch-monolith"><span>01 · The Optical Monolith</span><small>5-BAND PRISM</small></button>
+          <button class="cmd-item" data-jump="ch-memory"><span>02 · 32,768-Photon Memory</span><small>3D CRYSTALLIZER</small></button>
+          <button class="cmd-item" data-jump="ch-reason"><span>03 · 4D Topology & Tree-of-Thought</span><small>HYPER-REASON</small></button>
+          <button class="cmd-item" data-jump="ch-singularity"><span>04 · Kerr Singularity & Resonance</span><small>AUDIO SHADER</small></button>
+
+          <div class="cmd-group-title">OPTICAL SYSTEMS & TIME DILATION</div>
+          <button class="cmd-item" data-cmd="xray"><span>Toggle Live Shader X-Ray Lens</span><small>KEY X</small></button>
+          <button class="cmd-item" data-cmd="audio"><span>Toggle Procedural C-Lydian Synth</span><small>WEB AUDIO FFT</small></button>
+          <button class="cmd-item" data-cmd="supernova"><span>Detonate Chromatic Supernova</span><small>FLUID + LENSING</small></button>
+          <button class="cmd-item" data-cmd="time-slow"><span>Bullet-Time Dilation (0.25×)</span><small>SLOW-MO</small></button>
+          <button class="cmd-item" data-cmd="time-normal"><span>Nominal Velocity (1.0×)</span><small>REAL-TIME</small></button>
+          <button class="cmd-item" data-cmd="time-fast"><span>Overclock Velocity (2.2×)</span><small>HYPER</small></button>
+
+          <div class="cmd-group-title">NOBLE GAS EMISSION SPECTRUM</div>
+          <button class="cmd-item" data-cmd="spec-neon"><span>Ne-10 · Neon Vermilion (640.2nm)</span><small>DEFAULT</small></button>
+          <button class="cmd-item" data-cmd="spec-argon"><span>Ar-18 · Argon Ultraviolet (451.1nm)</span><small>PLASMA</small></button>
+          <button class="cmd-item" data-cmd="spec-xenon"><span>Xe-54 · Xenon Cherenkov (467.1nm)</span><small>ION BLUE</small></button>
+          <button class="cmd-item" data-cmd="spec-krypton"><span>Kr-36 · Krypton Solar (587.1nm)</span><small>GOLD-EMERALD</small></button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/final/finalMain.ts"></script>
+  </body>
+</html>

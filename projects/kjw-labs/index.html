@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>KJW Labs · Frontier AI Research & Exploration</title>
+    <meta
+      name="description"
+      content="KJW Labs is an independent AI research and exploration studio advancing world models, neural graphics, mechanistic interpretability, and embodied intelligence."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="Stage">
+      <!-- Semantic A11y / SEO mirror layer (z-index: -1) -->
+      <nav class="GLA11y" aria-label="KJW Labs Primary Navigation">
+        <h1>KJW Labs — Frontier AI Research &amp; Exploration</h1>
+        <a href="#singularity" data-nav="home">Singularity</a>
+        <a href="#research" data-nav="research">Research</a>
+        <a href="#lab" data-nav="lab">The Lab</a>
+        <a href="#studio" data-nav="studio">Studio</a>
+      </nav>
+
+      <!-- Fullscreen WebGL2 Canvas Layer -->
+      <div class="CanvasContainer">
+        <canvas id="gl-canvas"></canvas>
+      </div>
+
+      <!-- Virtual Infinite 6-Chapter Scroll Driver -->
+      <div id="FXScroll" class="FXScroll" aria-label="Scrollable Experience">
+        <div class="scrollElement" data-chapter="0"></div>
+        <div class="scrollElement" data-chapter="1"></div>
+        <div class="scrollElement" data-chapter="2"></div>
+        <div class="scrollElement" data-chapter="3"></div>
+        <div class="scrollElement" data-chapter="4"></div>
+        <div class="scrollElement" data-chapter="5"></div>
+      </div>
+
+      <!-- Kinetic Preloader Overlay -->
+      <div id="Preloader" class="Preloader">
+        <div class="preloader-inner">
+          <canvas id="preloader-ring" width="220" height="220"></canvas>
+          <div class="preloader-readout">
+            <span class="preloader-prefix">//</span>
+            <span id="preloader-pct">00</span>
+          </div>
+          <div class="preloader-label">INITIALIZING KJW NEURAL PIPELINE</div>
+        </div>
+      </div>
+
+      <!-- Minimal Floating HUD: Top-Left Brand + Chapter Telemetry -->
+      <header class="TopLeftHUD" id="TopLeftHUD">
+        <button class="brand-mark" id="BrandBtn" aria-label="Return to top">
+          <span class="brand-dot"></span>
+          <span class="brand-name">KJW LABS</span>
+        </button>
+        <div class="chapter-telemetry" id="ChapterTelemetry">
+          <span class="ch-idx" id="ChIndex">01</span>
+          <span class="ch-sep">/</span>
+          <span class="ch-name" id="ChName">SINGULARITY</span>
+        </div>
+      </header>
+
+      <!-- Floating Capsule Nav + Live Audio Waveform (Top-Right) -->
+      <div class="NavCapsuleWrap" id="NavCapsuleWrap">
+        <div class="NavCapsule">
+          <button class="nav-btn" id="NavResearch" data-scramble="RESEARCH">RESEARCH</button>
+          <button class="nav-audio-btn" id="NavAudio" aria-label="Toggle Ambient Audio" title="Toggle Generative Audio">
+            <canvas id="nav-waveform" width="96" height="28"></canvas>
+          </button>
+          <button class="nav-btn" id="NavStudio" data-scramble="STUDIO">STUDIO</button>
+        </div>
+        <div class="MusicPlayerDOM" id="MusicPlayerDOM">
+          <button class="mp-arrow" id="MpPrev" aria-label="Previous Track">&laquo;</button>
+          <div class="mp-track" id="MpTrack">01 // LATENT DRIFT</div>
+          <button class="mp-arrow" id="MpNext" aria-label="Next Track">&raquo;</button>
+        </div>
+      </div>
+
+      <!-- Right-Side Vertical 6-Chapter Progress Rail -->
+      <aside class="ChapterRail" id="ChapterRail" aria-label="Chapters">
+        <button class="rail-dot active" data-target="0" title="01 Incidence"></button>
+        <button class="rail-dot" data-target="1" title="02 Refraction"></button>
+        <button class="rail-dot" data-target="2" title="03 Spectrum"></button>
+        <button class="rail-dot" data-target="3" title="04 Interference"></button>
+        <button class="rail-dot" data-target="4" title="05 Diffraction"></button>
+        <button class="rail-dot" data-target="5" title="06 Coherence"></button>
+      </aside>
+
+      <!-- Opening Hero Architectural Framing (Chapter 1 — Mirrors Chapter 6 Finale) -->
+      <div class="HeroFraming" id="HeroFraming">
+        <div class="hero-top-cue">01 // INCIDENCE · ARCHITECTURE OF LIGHT</div>
+        <div class="hero-bottom-bar">
+          <div class="hero-thesis">WHERE LIGHT MEETS FRONTIER INTELLIGENCE</div>
+          <div class="hero-scroll-cta">SCROLL TO ENTER THE OPTICAL CHAMBER &darr;</div>
+        </div>
+      </div>
+
+      <!-- Interactive Optical Field Reel Indexer HUD (Chapter 5 — Live Field & Bokeh Dispersion) -->
+      <section class="LabProbesHUD" id="LabProbesHUD" aria-label="KJW Optical Field Reel Index">
+        <div class="lab-top-header">
+          <span class="lab-kicker">05 // DIFFRACTION — LIVE OPTICAL FIELD INDEX</span>
+          <span class="lab-sub" id="LabProbeSummary">Thermal diffusion transport — incandescent caustic currents modeled across 128 spectral bands.</span>
+        </div>
+        <div class="reel-indexer-wrap" id="ReelIndexerWrap">
+          <div class="reel-stepper">
+            <button class="reel-arrow" id="ReelPrevBtn" aria-label="Previous Optical Reel">&laquo;</button>
+            <div class="reel-readout">
+              <div class="reel-readout-top">
+                <span class="reel-code" id="ReelCode">REEL 01 / 05</span>
+                <span class="reel-name" id="ReelName">SOLAR CAUSTIC</span>
+                <span class="reel-wl" id="ReelWl">594 nm</span>
+              </div>
+              <div class="reel-progress-track">
+                <div class="reel-progress-fill" id="ReelProgressFill"></div>
+              </div>
+            </div>
+            <button class="reel-arrow" id="ReelNextBtn" aria-label="Next Optical Reel">&raquo;</button>
+            <button class="reel-auto-btn active" id="ReelAutoBtn" aria-label="Toggle Auto Reel Cycle" title="Toggle Auto-Cycle">AUTO</button>
+          </div>
+          <div class="reel-dots" id="ReelDots">
+            <button class="reel-dot active" data-reel="0" title="01 Solar Caustic">01</button>
+            <button class="reel-dot" data-reel="1" title="02 Prism Nebula">02</button>
+            <button class="reel-dot" data-reel="2" title="03 Cherenkov Pulse">03</button>
+            <button class="reel-dot" data-reel="3" title="04 Emerald Matrix">04</button>
+            <button class="reel-dot" data-reel="4" title="05 Eclipse Corona">05</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Finale & Finite Website Footer (Chapter 6 — Exact Mirror Echo of Hero) -->
+      <footer class="FinaleFooter" id="FinaleFooter" aria-label="KJW Labs Epilogue">
+        <div class="finale-kicker">06 // COHERENCE — CONVERGED LIGHT</div>
+        <h2 class="finale-title">SYNTHESIZING EVERY WAVELENGTH INTO INTELLIGENCE</h2>
+        <div class="finale-actions">
+          <button class="finale-btn primary" id="FinaleStudioBtn">INITIATE COLLABORATION &rarr;</button>
+          <button class="finale-btn" id="FinaleResearchBtn">REVISIT SPECTRUM</button>
+          <button class="finale-btn" id="FinaleTopBtn">RETURN TO ORIGIN &uarr;</button>
+        </div>
+        <div class="finale-meta">
+          <span>&copy; 2026 KJW LABS</span>
+          <span>SHANGHAI · SAN FRANCISCO · TOKYO</span>
+          <a href="mailto:research@kjwlabs.ai" class="finale-mail">RESEARCH@KJWLABS.AI</a>
+        </div>
+      </footer>
+
+      <!-- Hover Card Indicator (Chapter 3) -->
+      <div class="CardCursorHint" id="CardCursorHint">OPEN EXPERIMENT &rarr;</div>
+
+      <!-- Interactive Research Query / AI Filter Panel (Chapter 3 Bottom-Left) -->
+      <section class="ChatDOM" id="ChatDOM" aria-label="KJW Research Explorer">
+        <div class="chat-header">WHAT ARE YOU EXPLORING?</div>
+        <div class="chat-filters" id="ChatFilters">
+          <button class="filter-chip active" data-cat="ALL">&rarr; ALL RESEARCH</button>
+          <button class="filter-chip" data-cat="WORLD MODELS">&rarr; WORLD MODELS</button>
+          <button class="filter-chip" data-cat="NEURAL GRAPHICS">&rarr; NEURAL GRAPHICS</button>
+          <button class="filter-chip" data-cat="INTERPRETABILITY">&rarr; INTERPRETABILITY</button>
+          <button class="filter-chip" data-cat="EMBODIED AGENTS">&rarr; EMBODIED AGENTS</button>
+          <button class="filter-chip" data-cat="FOUNDATION">&rarr; FOUNDATION</button>
+        </div>
+        <div class="chat-response" id="ChatResponse"></div>
+        <form class="chat-form" id="ChatForm">
+          <input
+            type="text"
+            id="ChatInput"
+            class="chat-input"
+            placeholder="QUERY KJW LABS..."
+            autocomplete="off"
+          />
+          <button type="submit" class="chat-send" aria-label="Send query">&crarr;</button>
+        </form>
+      </section>
+
+      <!-- SPA Research Detail Overlay (3D Chamber Backdrop + Info) -->
+      <div class="DetailOverlay" id="DetailOverlay" aria-hidden="true">
+        <div class="detail-top-hint">SCROLL OR PRESS ESC TO CLOSE</div>
+        <div class="detail-grid">
+          <div class="detail-meta">
+            <div class="detail-code" id="DetailCode">EXP // 01</div>
+            <h2 class="detail-title" id="DetailTitle">AETHER-7</h2>
+            <div class="detail-tags" id="DetailTags">2026 / WORLD MODELS / KJW LABS</div>
+            <p class="detail-abstract" id="DetailAbstract"></p>
+            <div class="detail-metrics" id="DetailMetrics"></div>
+            <div class="detail-actions">
+              <button class="detail-close-btn" id="DetailCloseBtn">&larr; RETURN TO STREAM</button>
+              <button class="detail-next-btn" id="DetailNextBtn">NEXT EXPERIMENT &rarr;</button>
+            </div>
+          </div>
+          <div class="detail-viewport-frame" id="DetailViewportFrame">
+            <div class="frame-corner tl"></div>
+            <div class="frame-corner tr"></div>
+            <div class="frame-corner bl"></div>
+            <div class="frame-corner br"></div>
+            <div class="detail-live-badge"><span class="live-dot"></span> REALTIME SHADER ARTIFACT</div>
+            <div class="detail-arch-strip" id="DetailArch"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPA Studio / Contact Overlay -->
+      <div class="StudioOverlay" id="StudioOverlay" aria-hidden="true">
+        <div class="studio-card">
+          <div class="studio-kicker">// KJW LABS — RESEARCH COLLECTIVE</div>
+          <h2 class="studio-headline">ARCHITECTING POST-SYMBOLIC INTELLIGENCE</h2>
+          <p class="studio-desc">
+            KJW Labs is an independent research studio dedicated to fundamental inquiry across world simulation,
+            neural light transport, mechanistic interpretability, and embodied intelligence. We publish open
+            benchmarks, interactive probes, and real-time systems where mathematics becomes tactile.
+          </p>
+          <div class="studio-columns">
+            <div class="studio-col">
+              <div class="col-label">RESEARCH PILLARS</div>
+              <ul>
+                <li>4D Spatial &amp; Physical World Models</li>
+                <li>Differentiable Neural Rendering</li>
+                <li>Sparse Circuit Interpretability</li>
+                <li>Continuous Latent Embodied Control</li>
+              </ul>
+            </div>
+            <div class="studio-col">
+              <div class="col-label">COLLABORATION &amp; FELLOWSHIP</div>
+              <p class="col-text">
+                We partner with frontier labs, research universities, and visionary hardware teams on high-risk
+                exploratory prototypes.
+              </p>
+              <div class="studio-links">
+                <a href="mailto:research@kjwlabs.ai" class="studio-link">RESEARCH@KJWLABS.AI &rarr;</a>
+                <span class="studio-loc">SHANGHAI · SAN FRANCISCO · TOKYO</span>
+              </div>
+            </div>
+          </div>
+          <button class="studio-close-btn" id="StudioCloseBtn">&larr; CLOSE STUDIO</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
