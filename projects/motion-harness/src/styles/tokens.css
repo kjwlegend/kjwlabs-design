@@ -1,0 +1,111 @@
+:root {
+  /* Dark cinema palette (Opening Gate + 9-stage Intro + Studio UI) */
+  --bg-dark: #08090b;
+  --ink-dark: #e9ebef;
+  --dim-dark: rgba(233, 235, 239, 0.48);
+  --orange: #ff6a1a;
+  --orange-hot: #ff8a3d;
+  --orange-deep: #e84c1e;
+  --orange-soft: rgba(255, 106, 26, 0.14);
+
+  /* Studio dark surfaces */
+  --g-void: #121315;
+  --g-bg: #17181a;
+  --g-plane: #1d1e21;
+  --g-raised: #25262a;
+  --g-raised-3: #2d2e33;
+  --g-glass: rgba(27, 28, 32, 0.92);
+  --g-ink: #e8e8e6;
+  --g-ink-2: #a5a6aa;
+  --g-dim: #7f8085;
+  --g-faint: #5f6065;
+  --g-line: rgba(255, 255, 255, 0.08);
+  --g-line-2: rgba(255, 255, 255, 0.13);
+  --g-line-3: rgba(255, 255, 255, 0.22);
+  --g-ok: #4fd18b;
+  --g-lift: 0 24px 54px -16px rgba(10, 10, 12, 0.55), 0 4px 14px rgba(10, 10, 12, 0.22);
+
+  /* Light Swiss architectural paper palette */
+  --paper: #f4f4f2;
+  --paper-card: rgba(255, 255, 255, 0.94);
+  --paper-glass: rgba(246, 246, 244, 0.78);
+  --ink: #17171b;
+  --ink-2: #4b4d52;
+  --muted: #686a6b;
+  --faint: #8c8e94;
+  --hairline: rgba(20, 20, 25, 0.08);
+  --hairline-2: rgba(20, 20, 25, 0.15);
+  --bracket: rgba(20, 20, 25, 0.48);
+
+  /* Typography */
+  --sans: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pixel: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Layout metrics */
+  --nav-h: 66px;
+  --edge: clamp(16px, 2.2vw, 32px);
+  --edge-x: max(clamp(20px, 4vw, 72px), (100% - 1560px) / 2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(255, 106, 26, 0.22);
+  color: inherit;
+}
+
+/* Shared architectural grid background */
+.mh-grid-surface {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgba(20, 20, 25, 0.042) 1px, transparent 1px),
+    linear-gradient(rgba(20, 20, 25, 0.042) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 25, 0.2);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 25, 0.35);
+}

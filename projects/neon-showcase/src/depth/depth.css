@@ -429,6 +429,20 @@ body.cursor-hover #cursor-ring {
   margin-right: 5px;
 }
 
+.flight-footer .footer-credit-link {
+  pointer-events: auto;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.flight-footer .footer-credit-link:hover {
+  color: #ffffff;
+  border-bottom-color: var(--neon-primary, #ff3d1f);
+}
+
 /* Dynamic Center Warp Ring when accelerating into depth */
 #warp-reticle {
   position: fixed;

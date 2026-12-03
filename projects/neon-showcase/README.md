@@ -30,3 +30,7 @@ npm run build
 - **`⌘K` / `Ctrl+K`**：呼出光学指令台（惰性气体光谱切换、时间膨胀 `0.25× / 1× / 2.2×`、章节跃迁、超新星）
 - **空白处长按 0.4s 松开**：触发引力坍缩与色散超新星冲击波
 - **`Space`（仅 V2）**：开启 Hyperdrive 超光速推进
+
+---
+
+designed by [KJWLabs](https://kjwlabs.com)

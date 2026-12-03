@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATELIER GRAVITAS · 信息的重量 · ISSUE 09 (2026)</title>
+    <meta
+      name="description"
+      content="ATELIER GRAVITAS（重力造物 · 苏黎世 / 上海）2026 交互式纸墨专刊：以纸、书、笔、墨与藏书印重构数字阅读的重量。"
+    />
+  </head>
+  <body id="top">
+    <!-- Procedural SVG Filters: Archival Cotton Grain & Ink Capillary Reveal -->
+    <svg class="svg-filters" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="cotton-paper-noise" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="7" result="noise" />
+          <feColorMatrix
+            type="matrix"
+            values="1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 0.015 0"
+          />
+        </filter>
+
+        <filter id="ink-capillary-hero" x="-16%" y="-24%" width="132%" height="148%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="5" result="fibers" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="bleedBlur" />
+          <feDisplacementMap in="bleedBlur" in2="fibers" scale="11" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Feather-light archival cotton rag grain (pure white ground, zero vignette) -->
+    <div class="paper-grain-layer" aria-hidden="true"></div>
+
+    <!-- Full-Viewport Spatial Monograph Shell -->
+    <div class="monograph-shell">
+      <!-- Left Exposed Smyth-Sewn Linen Book Spine -->
+      <aside class="monograph-spine" aria-label="书籍缝线书脊与页码指示">
+        <div class="spine-stitches" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="spine-dots" id="spine-dots">
+          <span class="spine-dot is-active is-visited" data-spine-idx="0" title="00 封面"></span>
+          <span class="spine-dot" data-spine-idx="1" title="01 问纸"></span>
+          <span class="spine-dot" data-spine-idx="2" title="02 典藏"></span>
+          <span class="spine-dot" data-spine-idx="3" title="03 墨台"></span>
+          <span class="spine-dot" data-spine-idx="4" title="04 钤印"></span>
+        </div>
+        <span class="spine-vertical-label" aria-hidden="true">GRAVITAS · IX</span>
+      </aside>
+
+      <!-- Main Archival Desk Container -->
+      <div class="monograph-desk">
+        <!-- Minimalist Top Folio Masthead -->
+        <header class="monograph-topbar" id="monograph-topbar"></header>
+
+        <!-- 3D Perspective Physical Folio Stage -->
+        <main class="monograph-stage" id="monograph-stage" aria-label="交互式典藏画册翻页舞台">
+          <section class="folio-sheet spread-cover" id="folio-00" aria-label="00 封面 · 重力与字重"></section>
+          <section class="folio-sheet spread-thesis" id="folio-01" aria-label="01 问纸 · 现在什么人还会读纸质书"></section>
+          <section class="folio-sheet spread-archive" id="folio-02" aria-label="02 典藏 · 四件纸书笔墨现场"></section>
+          <section class="folio-sheet spread-bench" id="folio-03" aria-label="03 墨台 · 纸与墨工艺实测台"></section>
+          <section class="folio-sheet spread-colophon" id="folio-04" aria-label="04 钤印 · 尾声与亲钤藏书印"></section>
+
+          <!-- Wheel Resistance Hairline Progress Gauge -->
+          <div class="wheel-turn-gauge" id="wheel-turn-gauge" aria-hidden="true"></div>
+
+          <!-- Corner Dog-Ear Physical Page-Turn Curls -->
+          <button type="button" class="page-curl-btn page-curl-prev is-hidden" id="curl-prev-btn" aria-label="翻回上一页">
+            <span class="curl-flap" aria-hidden="true"></span>
+            <span class="curl-label" id="curl-prev-label">↖ 上一页</span>
+          </button>
+
+          <button type="button" class="page-curl-btn page-curl-next" id="curl-next-btn" aria-label="翻向下一页">
+            <span class="curl-label" id="curl-next-label">01 问纸 ↘</span>
+            <span class="curl-flap" aria-hidden="true"></span>
+          </button>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

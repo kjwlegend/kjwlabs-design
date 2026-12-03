@@ -120,3 +120,7 @@ npm install
 npm run dev
 npm run build
 ```
+
+---
+
+designed by [KJWLabs](https://kjwlabs.com)

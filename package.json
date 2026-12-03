@@ -9,6 +9,18 @@
     "preview:neon": "npm --prefix projects/neon-showcase run preview",
     "dev:kjw": "npm --prefix projects/kjw-labs run dev",
     "build:kjw": "npm --prefix projects/kjw-labs run build",
-    "preview:kjw": "npm --prefix projects/kjw-labs run preview"
+    "preview:kjw": "npm --prefix projects/kjw-labs run preview",
+    "dev:gravitas": "npm --prefix projects/atelier-gravitas run dev",
+    "build:gravitas": "npm --prefix projects/atelier-gravitas run build",
+    "preview:gravitas": "npm --prefix projects/atelier-gravitas run preview",
+    "dev:limen": "npm --prefix projects/studio-limen-spatial run dev",
+    "build:limen": "npm --prefix projects/studio-limen-spatial run build",
+    "preview:limen": "npm --prefix projects/studio-limen-spatial run preview",
+    "dev:aura": "npm --prefix projects/sonic-topography run dev",
+    "build:aura": "npm --prefix projects/sonic-topography run build",
+    "preview:aura": "npm --prefix projects/sonic-topography run preview",
+    "dev:mh": "npm --prefix projects/motion-harness run dev",
+    "build:mh": "npm --prefix projects/motion-harness run build",
+    "preview:mh": "npm --prefix projects/motion-harness run preview"
   }
 }

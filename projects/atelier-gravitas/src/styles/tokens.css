@@ -1,0 +1,70 @@
+:root {
+  /* Archival Pure Cotton Paper Palette (Clean, High-Luminance, Translucent Daylight) */
+  --paper-base: #f7f4ed;
+  --paper-highlight: #faf8f3;
+  --paper-pure: #fdfcf8;
+  --paper-recess: #f1ede4;
+  --paper-crease: #eae4d8;
+
+  /* Swiss Tri-Ink Palette (High-Contrast Editorial Grade) */
+  --ink-lampblack: #141311;
+  --ink-graphite: #433e38;
+  --ink-muted: #767067;
+  --ink-vermilion: #d9381e;
+  --ink-cobalt: #1a45b8;
+
+  /* Swiss Hairline Rules */
+  --rule-strong: rgba(20, 19, 17, 0.24);
+  --rule-mid: rgba(20, 19, 17, 0.12);
+  --rule-soft: rgba(20, 19, 17, 0.065);
+
+  /* Self-Contained Offline-Resilient Font Stacks */
+  --font-display: "Helvetica Neue", "Neue Haas Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Bodoni 72", "Didot", "Playfair Display", "Times New Roman", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  --font-cjk: "Songti SC", "Noto Serif SC", "STSong", "PingFang SC", "Hiragino Sans GB", serif;
+  --font-cjk-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper-base);
+  color: var(--ink-lampblack);
+  font-family: var(--font-cjk-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper-base);
+  color: var(--ink-lampblack);
+  overflow-x: hidden;
+  position: relative;
+}
+
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Feather-light native cotton paper grain — pure & airy, zero dark tint */
+.paper-grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  filter: url(#cotton-paper-noise);
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+}
