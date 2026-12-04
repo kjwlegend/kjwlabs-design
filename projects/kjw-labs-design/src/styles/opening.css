@@ -1,0 +1,751 @@
+/* ======================== OPENING STAGE & GATE (KLEIN BLUE OPTICAL THEATER) ======================== */
+
+.home-scroll {
+  position: relative;
+  width: 100%;
+  background: #07090e;
+}
+
+.monitor-window {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: clip-path, opacity;
+}
+
+.window-content,
+.opening-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kjw-opening {
+  --bg: #07090e;
+  --ink: #eef1f6;
+  --dim: rgba(238, 241, 246, 0.48);
+  --klein: #2457ff;
+  --klein-hot: #5c85ff;
+  --pixel: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --mono: "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.kjw-opening #gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ======================== OPENING GATE (132-NODE GEODESIC POLYHEDRON -> CARET) ======================== */
+
+.opening-gate {
+  z-index: 70;
+  touch-action: none;
+  overscroll-behavior: none;
+  background: #07090e;
+  transition: background-color 0.4s;
+  position: fixed;
+  inset: 0;
+}
+
+.opening-gate[data-phase="clear"] {
+  background-color: rgba(7, 9, 14, 0);
+}
+
+.og-canvas {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.og-brand {
+  top: 17px;
+  left: var(--edge);
+  align-items: center;
+  gap: 11px;
+  transition: opacity 0.6s, transform 0.6s;
+  display: flex;
+  position: absolute;
+}
+
+.opening-gate:not([data-phase="idle"]) .og-brand {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.og-words {
+  color: #eef1f6;
+  pointer-events: none;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.og-begin {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.og-begin:focus {
+  outline: none;
+}
+
+.og-words span {
+  font: 400 clamp(15px, 1.5vw, 19px) / 1.4 var(--sans);
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 8px rgba(238, 241, 246, 0.35), 0 0 18px rgba(92, 133, 255, 0.25);
+  padding-left: 0.18em;
+  transition: opacity 0.25s;
+}
+
+.og-words em {
+  color: #5c85ff;
+  text-shadow: 0 0 8px rgba(36, 87, 255, 0.85), 0 0 18px rgba(36, 87, 255, 0.55), 0 0 34px rgba(92, 133, 255, 0.3);
+  font-style: normal;
+}
+
+.og-words span[data-nudged] {
+  animation: 0.9s cubic-bezier(0.3, 0, 0.3, 1) og-nudge;
+}
+
+@keyframes og-nudge {
+  0%, to { transform: none; }
+  18% { transform: translateY(-6px); }
+  34% { transform: none; }
+  46% { transform: translateY(-2px); }
+}
+
+.opening-gate:not([data-phase="idle"]) .og-begin {
+  cursor: default;
+}
+
+.opening-gate:not([data-phase="idle"]) .og-words span {
+  opacity: 0;
+}
+
+/* ======================== STAGES 01–04 TYPOGRAPHY MORPH ======================== */
+
+.opening-intro {
+  z-index: 4;
+  pointer-events: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.opening-intro .intro-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.opening-intro .intro-stage .to-agent {
+  white-space: nowrap;
+  font: 500 0.34em / 1 var(--mono);
+  letter-spacing: 0.16em;
+  color: var(--dim);
+  opacity: 0;
+  will-change: filter, opacity;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-intro .intro-stage .ch {
+  white-space: pre;
+  color: var(--ink);
+  will-change: transform, opacity;
+  font-weight: 500;
+  line-height: normal;
+  transform-origin: 0 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-intro .intro-stage .caret {
+  background: #5c85ff;
+  width: 2px;
+  box-shadow: 0 0 14px #2457ff, 0 0 6px #5c85ff;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-intro .pix,
+.opening-intro .intro-stage .ch.pix {
+  font-family: var(--pixel);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.opening-intro .intro-stage .ch.pix.lat,
+.opening-intro .intro-stage .tbox .v {
+  top: -0.0625em;
+}
+
+.opening-intro .intro-stage .tbox {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-intro .intro-stage .tbox .frame {
+  border: 1px solid rgba(238, 241, 246, 0.24);
+  position: absolute;
+  inset: 0;
+}
+
+.opening-intro .intro-stage .tbox .frame::before,
+.opening-intro .intro-stage .tbox .frame::after {
+  content: "";
+  border: 1px solid rgba(238, 241, 246, 0.72);
+  width: 6px;
+  height: 6px;
+  position: absolute;
+}
+
+.opening-intro .intro-stage .tbox .frame::before {
+  border-bottom: 0;
+  border-right: 0;
+  top: -3px;
+  left: -3px;
+}
+
+.opening-intro .intro-stage .tbox .frame::after {
+  border-top: 0;
+  border-left: 0;
+  bottom: -3px;
+  right: -3px;
+}
+
+.opening-intro .intro-stage .tbox.lit .frame {
+  background: rgba(238, 241, 246, 0.05);
+  border-color: rgba(238, 241, 246, 0.58);
+}
+
+.opening-intro .intro-stage .tbox.hot .frame {
+  background: rgba(36, 87, 255, 0.12);
+  border-color: rgba(92, 133, 255, 0.85);
+}
+
+.opening-intro .intro-stage .tbox.hot .frame::before,
+.opening-intro .intro-stage .tbox.hot .frame::after {
+  border-color: #5c85ff;
+}
+
+.opening-intro .intro-stage .tbox .v {
+  font: 400 1em / 1 var(--pixel);
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--ink);
+  position: relative;
+}
+
+.opening-intro .intro-stage .tbox .v i {
+  color: rgba(238, 241, 246, 0.7);
+  font-style: normal;
+}
+
+.opening-intro .intro-stage .tbox .v b {
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.opening-intro .intro-stage .tbox .v b.dim {
+  color: rgba(238, 241, 246, 0.84);
+}
+
+.opening-intro .intro-stage .tbox.hot .v,
+.opening-intro .intro-stage .tbox.hot .v b {
+  color: #9cb8ff;
+}
+
+.opening-intro .intro-stage .tdig {
+  white-space: pre;
+  will-change: transform, opacity;
+  opacity: 0;
+  margin-top: -0.0625em;
+  font: 400 48px / 1 var(--pixel);
+  color: rgba(238, 241, 246, 0.62);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-intro .intro-stage .tdig.lit {
+  color: var(--ink);
+}
+
+.opening-intro .intro-stage .tdig.hot {
+  color: #5c85ff;
+}
+
+.opening-intro .intro-stage .erow {
+  white-space: nowrap;
+  will-change: transform, opacity;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-intro .intro-stage .earr {
+  font: 500 12px / 1 var(--mono);
+  color: rgba(238, 241, 246, 0.42);
+  text-align: center;
+}
+
+.opening-intro .intro-stage .evec {
+  gap: 2px;
+  height: 100%;
+  display: flex;
+}
+
+.opening-intro .intro-stage .evec i {
+  font: 500 8px / 1 var(--mono);
+  letter-spacing: -0.02em;
+  border-radius: 2px;
+  justify-content: center;
+  align-items: center;
+  font-style: normal;
+  display: flex;
+}
+
+.opening-intro .intro-stage.novals .evec i {
+  font-size: 0;
+}
+
+.opening-intro .intro-stage .evec i.cur {
+  box-shadow: 0 0 0 1px #eef1f6, 0 0 14px rgba(92, 133, 255, 0.65);
+}
+
+.opening-intro .intro-stage .embed-head {
+  white-space: nowrap;
+  font: 500 10px / 1 var(--mono);
+  letter-spacing: 0.2em;
+  color: var(--dim);
+  opacity: 0;
+  align-items: baseline;
+  gap: 18px;
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-intro .intro-stage .embed-head b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.opening-intro .intro-stage .embed-head span {
+  letter-spacing: 0.06em;
+}
+
+.opening-intro .measure {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-intro .measure .m-ch {
+  white-space: pre-wrap;
+  display: inline;
+}
+
+.opening-intro .measure .g {
+  white-space: pre;
+}
+
+.opening-intro .measure.m-tokens .m-tok {
+  white-space: nowrap;
+  justify-items: center;
+  display: inline-grid;
+}
+
+.opening-intro .measure.m-tokens .gg,
+.opening-intro .measure.m-tokens .vv {
+  white-space: pre;
+  grid-area: 1 / 1;
+}
+
+/* ======================== STAGES 06–08 LIVE SHADER CODE & 3D LAYER LABELS ======================== */
+
+.opening-code {
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  width: min(410px, 33vw);
+  font: 500 11px / 1.9 var(--mono);
+  color: rgba(238, 241, 246, 0.52);
+  background: rgba(7, 9, 14, 0.72);
+  border: 1px solid rgba(238, 241, 246, 0.12);
+  border-radius: 4px;
+  padding: 14px 16px 10px;
+  position: absolute;
+  bottom: clamp(20px, 4vh, 40px);
+  left: clamp(18px, 3vw, 40px);
+}
+
+.opening-code .code-head {
+  letter-spacing: 0.14em;
+  color: rgba(238, 241, 246, 0.76);
+  border-bottom: 1px solid rgba(238, 241, 246, 0.14);
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  display: flex;
+}
+
+.opening-code .code-head .dot {
+  background: #2457ff;
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 10px #5c85ff;
+  border-radius: 50%;
+}
+
+.opening-code ol {
+  counter-reset: ln;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opening-code li {
+  counter-increment: ln;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-height: 1.9em;
+  overflow: hidden;
+}
+
+.opening-code li::before {
+  content: counter(ln, decimal-leading-zero);
+  color: rgba(238, 241, 246, 0.24);
+  margin-right: 14px;
+}
+
+.opening-code li.on {
+  color: #eef1f6;
+}
+
+.opening-code li.on::after {
+  content: "";
+  vertical-align: -0.2em;
+  background: #5c85ff;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  display: inline-block;
+}
+
+.opening-code .k {
+  color: #5c85ff;
+}
+
+.opening-code .s {
+  color: #c2d1f0;
+}
+
+.opening-labels {
+  z-index: 5;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.opening-labels .lbl {
+  white-space: nowrap;
+  font: 500 10px / 1.5 var(--mono);
+  color: rgba(238, 241, 246, 0.85);
+  letter-spacing: 0.06em;
+  will-change: transform, opacity;
+  opacity: 0;
+  padding-left: 16px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.opening-labels .lbl::before {
+  content: "";
+  background: currentColor;
+  width: 10px;
+  height: 1px;
+  position: absolute;
+  top: 7px;
+  left: 0;
+}
+
+.opening-labels .lbl b {
+  color: #5c85ff;
+  margin-right: 8px;
+  font-weight: 500;
+}
+
+/* ======================== RIGHT 9-NODE RAIL + TELEMETRY + TOP CONTROLS ======================== */
+
+.kjw-opening-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+
+.kjw-opening-hud #rail {
+  position: fixed;
+  top: 50%;
+  right: clamp(14px, 2.4vw, 34px);
+  transform: translateY(-50%);
+  z-index: 48;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.kjw-opening-hud #rail button {
+  all: unset;
+  cursor: pointer;
+  font: 500 9.5px var(--mono);
+  letter-spacing: 0.2em;
+  color: rgba(238, 241, 246, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  transition: color 0.3s, opacity 0.3s;
+}
+
+.kjw-opening-hud #rail button span {
+  opacity: 0;
+  white-space: nowrap;
+  transform: translateX(6px);
+  transition: opacity 0.28s, transform 0.28s;
+}
+
+.kjw-opening-hud #rail button:hover span,
+.kjw-opening-hud #rail button.on span {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.kjw-opening-hud #rail button i {
+  display: block;
+  width: 12px;
+  height: 1px;
+  background: rgba(238, 241, 246, 0.34);
+  transition: width 0.3s, background 0.3s;
+}
+
+.kjw-opening-hud #rail button.on {
+  color: #eef1f6;
+}
+
+.kjw-opening-hud #rail button.on i {
+  width: 24px;
+  background: #2457ff;
+  box-shadow: 0 0 12px rgba(92, 133, 255, 0.85);
+}
+
+.kjw-opening-hud #status {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 34px);
+  bottom: clamp(16px, 3vh, 30px);
+  font: 500 10px / 1.75 var(--mono);
+  letter-spacing: 0.08em;
+  color: rgba(238, 241, 246, 0.48);
+  text-align: right;
+  white-space: pre;
+}
+
+.opening-controls {
+  position: fixed;
+  top: 18px;
+  right: var(--edge);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.og-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  background: rgba(11, 14, 21, 0.82);
+  border: 1px solid rgba(238, 241, 246, 0.16);
+  color: rgba(238, 241, 246, 0.88);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.og-ctrl-btn:hover {
+  border-color: rgba(92, 133, 255, 0.78);
+  color: #fff;
+  background: rgba(36, 87, 255, 0.2);
+}
+
+.og-ctrl-btn.icon-only {
+  padding: 0 8px;
+}
+
+/* ======================== END STAGE (t=81..84) + ELECTRIC-BLUE LASER WIPE ======================== */
+
+.lk-wordmark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 16;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.end-threads {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  will-change: opacity, clip-path;
+}
+
+.end-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: min(620px, 92vw);
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+.home-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 55;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.home-line::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(238, 241, 246, 0.12), rgba(92, 133, 255, 0.72) 28%, #eef1f6 50%, rgba(92, 133, 255, 0.72) 72%, rgba(238, 241, 246, 0.12));
+  box-shadow: 0 0 22px rgba(36, 87, 255, 0.9), 0 0 8px rgba(238, 241, 246, 0.85);
+}
+
+.scroll-cue {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 10px);
+  z-index: 46;
+  pointer-events: none;
+  color: #eef1f6;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.45s, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scroll-cue[data-show="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.scroll-cue small {
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  opacity: 0.56;
+}
+
+.scroll-cue b {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+}
+
+.scroll-cue i {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, rgba(92, 133, 255, 0.95), transparent);
+  animation: cue-drop 1.6s ease-in-out infinite;
+}
+
+@keyframes cue-drop {
+  0% { transform: scaleY(0.2); transform-origin: top; opacity: 0.2; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  100% { transform: scaleY(0.2); transform-origin: bottom; opacity: 0.2; }
+}
+
+@media (max-width: 720px) {
+  .opening-code {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(86vw, 340px);
+    font-size: 9px;
+    padding: 8px 10px 6px;
+  }
+  .kjw-opening-hud #rail button span {
+    display: none;
+  }
+  .opening-intro .intro-stage .embed-head span {
+    display: none;
+  }
+}

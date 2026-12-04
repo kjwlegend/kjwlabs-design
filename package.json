@@ -21,6 +21,9 @@
     "preview:aura": "npm --prefix projects/sonic-topography run preview",
     "dev:mh": "npm --prefix projects/motion-harness run dev",
     "build:mh": "npm --prefix projects/motion-harness run build",
-    "preview:mh": "npm --prefix projects/motion-harness run preview"
+    "preview:mh": "npm --prefix projects/motion-harness run preview",
+    "dev:kjwdesign": "npm --prefix projects/kjw-labs-design run dev",
+    "build:kjwdesign": "npm --prefix projects/kjw-labs-design run build",
+    "preview:kjwdesign": "npm --prefix projects/kjw-labs-design run preview"
   }
 }

@@ -19,7 +19,8 @@ website/
 │   ├── atelier-gravitas/         # 03 · Atelier Gravitas 瑞士出版级品牌与字体事务所（「纸·书·笔·墨」5 跨页精装专刊）
 │   ├── studio-limen-spatial/     # 04 · STUDIO LIMEN SPATIAL 国际建筑事务所（「阈间空间学」WebGL2 实景空间官网）
 │   ├── sonic-topography/         # 05 · AURA ONE 声学地貌旗舰硬件产品 5 幕 Scrollytelling 官网
-│   └── motion-harness/           # 06 · 帧驭 MotionHarness（9 幕 3D 开场 + 7 幕 Studio 横向巡展完整复刻）
+│   ├── motion-harness/           # 06 · 帧驭 MotionHarness（9 幕 3D 开场 + 7 幕 Studio 横向巡展完整复刻）
+│   └── kjw-labs-design/          # 07 · KJW Labs Design（克莱因电蓝 9 幕创意工程开场 + 6 幕互动实验室巡展）
 ├── promo/                        # 社媒宣发文案与多比例 V5 封面素材（大体积 .mp4 本地保留）
 ├── shared/                       # 未来跨项目复用的 GLSL 着色器、音频引擎与数学工具
 └── docs/                         # 技术拆解教程、架构笔记与性能优化复盘
@@ -38,6 +39,7 @@ website/
 | **04** | **STUDIO LIMEN SPATIAL** | [`projects/studio-limen-spatial/`](./projects/studio-limen-spatial/) | 国际建筑与空间事务所 · 12 张实景建筑摄影内联 · 全页 DOM 同步 WebGL2 光学画布 · 门槛光幕外/内景推门 · 12 栏 FLIP 活网格 / 年鉴目录 / 真实尺度横比 · 共享元素穿门转场 · 实景晨午暮重照明 · 滚动放样黑白剖面 · 单文件 `dist` | [`prompt.md`](./projects/studio-limen-spatial/prompt.md) | ✅ 完成（空间突破版） |
 | **05** | **AURA ONE (Sonic Topography)** | [`projects/sonic-topography/`](./projects/sonic-topography/) | 旗舰硬件 Scrollytelling 发布页 · 4-Pass WebGL2 四重声学地形（宣纸→水银→丝绸→极光）· 9 点 2D 波动方程 PDE · 房间驻波对比与三频振膜解析 · 沉浸试听室与 FFT 闭环 · 单文件 `dist` | [`prompt.md`](./projects/sonic-topography/prompt.md) | ✅ 完成（V2 旗舰版） |
 | **06** | **帧驭 MotionHarness** | [`projects/motion-harness/`](./projects/motion-harness/) | Agent 原生动效套件官网逐帧复刻 · React 19 · Gabriel 图光标内爆门扉 · 84s 9 幕 WebGL/DOM 叙事剧场（32 单元硅片 MoE / 9.6K 粒子 / 10 层 SDF 粗野海报 / 彗星织图 / 三连弹跳 / Web Audio）· 1.4s 激光扫幕转场 · 7 幕 Studio 横向巡展 · 中英双语 · 单文件 `dist` | [`README.md`](./projects/motion-harness/README.md) | ✅ 完成（逐帧精修版） |
+| **07** | **KJW Labs Design** | [`projects/kjw-labs-design/`](./projects/kjw-labs-design/) | 前沿创意工程与交互设计实验室旗舰官网 · React 19 · 国际克莱因电蓝 `#2457ff` + 暖白瑞士工程纸双世界观 · 84s 9 幕「从公理到空间工艺」WebGL/DOM/SDF/WebAudio 剧场 · 1.4s 电蓝激光扫幕 · 6 幕可交互程序化微型实验工作台（流体/光学/排版/建筑/波动 PDE/贝塞尔）· 单文件 `dist` | [`prompt.md`](./projects/kjw-labs-design/prompt.md) | ✅ 完成 |
 
 ---
 
@@ -63,6 +65,9 @@ npm run dev:aura && npm run build:aura
 
 # 06 · 帧驭 MotionHarness（完整复刻）
 npm run dev:mh && npm run build:mh
+
+# 07 · KJW Labs Design（创意工程与交互设计实验室）
+npm run dev:kjwdesign && npm run build:kjwdesign
 ```
 
 ---

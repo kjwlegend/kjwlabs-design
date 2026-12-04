@@ -1,0 +1,114 @@
+:root {
+  /* Dark optical theater palette (Opening Gate + 9-stage Intro + Lab Preview Surfaces) */
+  --bg-dark: #07090e;
+  --ink-dark: #eef1f6;
+  --dim-dark: #8a93a6;
+
+  /* Sole Signature Accent: International Klein / Cobalt Electric Blue (95/5 discipline) */
+  --klein: #2457ff;
+  --klein-hot: #5c85ff;
+  --klein-deep: #163ec9;
+  --klein-soft: rgba(36, 87, 255, 0.14);
+
+  /* Dark laboratory console surfaces */
+  --g-void: #0b0e15;
+  --g-bg: #10141e;
+  --g-plane: #151a26;
+  --g-raised: #1c2231;
+  --g-raised-3: #242b3d;
+  --g-glass: rgba(16, 20, 30, 0.92);
+  --g-ink: #eef1f6;
+  --g-ink-2: #b4bccd;
+  --g-dim: #8a93a6;
+  --g-faint: #626b7f;
+  --g-line: rgba(238, 241, 246, 0.08);
+  --g-line-2: rgba(238, 241, 246, 0.14);
+  --g-line-3: rgba(238, 241, 246, 0.24);
+  --g-ok: #38d399;
+  --g-lift: 0 24px 56px -16px rgba(4, 6, 12, 0.62), 0 4px 16px rgba(4, 6, 12, 0.28);
+
+  /* Light Swiss architectural engineering paper palette */
+  --paper: #f4f4f2;
+  --paper-card: rgba(255, 255, 255, 0.94);
+  --paper-glass: rgba(244, 244, 242, 0.82);
+  --ink: #14171f;
+  --ink-2: #3b4252;
+  --muted: #5d6475;
+  --faint: #848b9c;
+  --hairline: rgba(18, 22, 32, 0.08);
+  --hairline-2: rgba(18, 22, 32, 0.15);
+  --bracket: rgba(18, 22, 32, 0.52);
+
+  /* Typography (system + CJK + technical mono, 0 external network dependencies) */
+  --sans: "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pixel: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Layout metrics */
+  --nav-h: 66px;
+  --edge: clamp(16px, 2.2vw, 32px);
+  --edge-x: max(clamp(20px, 4vw, 72px), (100% - 1560px) / 2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* IMPORTANT: Never apply global smooth scroll-behavior on html so 84s frame-accurate autoplay never lags */
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(36, 87, 255, 0.22);
+  color: inherit;
+}
+
+/* Shared 64px Swiss engineering coordinate paper surface */
+.kjw-grid-surface {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgba(18, 22, 32, 0.044) 1px, transparent 1px),
+    linear-gradient(rgba(18, 22, 32, 0.044) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 22, 32, 0.2);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 87, 255, 0.45);
+}
