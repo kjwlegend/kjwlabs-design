@@ -41,5 +41,8 @@ Thumbs.db
 *.swp
 *.swo
 
-# Large promo video renders (kept locally, not committed)
-promo/*.mp4
+# Large local video recordings / promo renders (kept locally, not committed)
+*.mp4
+**/*.mp4
+*.mov
+**/*.mov
